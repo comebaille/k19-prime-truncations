@@ -1,0 +1,158 @@
+{
+  "ElevenAnchorModern": {
+    "sha256": "aea748b43c632eb9e50cd0429c2927118fa18220e956ac0e3281e88d9ba70ff3"
+  },
+  "NormalizedLogModern": {
+    "sha256": "cd3367354583b3b0391fbdcb857656f61ddb034c57361605f25836f413ac5062"
+  },
+  "AnchoredLogDerivative": {
+    "sha256": "78ac57d0d1e3dae5a16ca677dcb59684359cae4f3169841765c2ef86876c65b2"
+  },
+  "RegularizedStrip": {
+    "sha256": "10038627916794a7840480ef666e22fd9a36a8462d9d1173583014481c89ead0"
+  },
+  "StripLogarithmicGrowth": {
+    "sha256": "bd389a8ef1d327f7cc40b9ccdca5f92b553b8041f84e03bb84aecf47cf9ecbba"
+  },
+  "LogarithmicTail": {
+    "sha256": "48d79f6f63fa0852abf81b6de5e462f03f471b80a699acdfa9add42e2b717889"
+  },
+  "CenteredAbelModern": {
+    "sha256": "bd2d991faf91620132eb57438065959d8b26dcb2c8e4446f88a00905ac247827"
+  },
+  "CenterAnchorModern": {
+    "sha256": "458636649543f0d5801afc5bc1b547ddebaf2e79e1c8a7e2591b1f18f67a98cd"
+  },
+  "PerronTriangleModern": {
+    "sha256": "f3f372a0eb46b6a29ef9b7d41072f82ab853c46815fc69f15effd4ffe2c80ba3"
+  },
+  "StripPerronIntegration": {
+    "sha256": "bd44d558214e8ae48acf763be153ab3d1726f964303b5643ab6d92095aef11d0"
+  },
+  "ElevenStrip": {
+    "sha256": "8b30939cdd74fd6ea249749fbc80695750957c1b8ef3a32886ecade6ed33c346"
+  },
+  "RectangleLimits": {
+    "sha256": "0107b1a79552083b5954ec96675fe14789df856a74464c531a8b0d041316b319"
+  },
+  "InverseVertical": {
+    "sha256": "16e86656de4ba8c6e49639ee50d51cac938c3800c9e3d6141360cb4437aa8712"
+  },
+  "RectangleSimplePole": {
+    "sha256": "8b8700f75d6cddf43bdd598c7d82649de750ee0f2d6e65fd96a2bfcfa4cc05c6"
+  },
+  "PerronKernelStrip": {
+    "sha256": "eee546b1f085e48883d59e64451a1feb573b08f053783fced1e0c132aec93aca"
+  },
+  "ElevenPerronShift": {
+    "sha256": "0930fbf7eb3b4fd59a458c84026772ef22160e60e724fa739a2bf6e1037e4c2e"
+  },
+  "PrimePowerRemoval": {
+    "sha256": "def38818e5ec0c4eff06c3304d42a6ea60e5f6bde85f2f26c6783e7c1cca6f45"
+  },
+  "NexusCert.CovarianceBounds": {
+    "sha256": "45db0add5c0a3308ecdc6ac79aff495c0315e437eb20c0c5c6152be53e131d72"
+  },
+  "NexusCert.ActualTruncations": {
+    "sha256": "ba451d4edeb06bad19c20a2db847f3c2eee716f32e745cbfafbca12edbdd28bd"
+  },
+  "NexusCert.VarianceGlue": {
+    "sha256": "c6eb47fca197591b66b18188f975a0fa00ad2c39f7fc42b09e99c18756d6394a"
+  },
+  "NexusCert.Reduction19": {
+    "sha256": "abaee4214a05f1e21630a5116e514ece3b1b98a988c137a99badcdd378230d68"
+  },
+  "NexusCert.ConcreteCovariance": {
+    "sha256": "fe289efbfaad2301776519b34f0bf679abe7fe906a744c85c8f743917d55d8bb"
+  },
+  "NexusCert.PrimeCells": {
+    "sha256": "e1b0b652c3b332ab558c4e1a59f5afd3941c62842e7b813644bf5d948f6e5a2a"
+  },
+  "NexusCert.WeightedAP": {
+    "sha256": "57fb7fec6e98949f35d937710d596f8db58f8a7547d89b9146c49a26f3db25b8"
+  },
+  "NexusCert.NearShift": {
+    "sha256": "124e392fcd118152c64f1ba0ee1e2d1b9d342879205dee2493bc75066b7d1086"
+  },
+  "NexusCert.ElementarySieve": {
+    "sha256": "b709ee2e75c23d039c87ab838be2ab26be7f9788451d6acf43e63dc8b7358069"
+  },
+  "NexusCert.ShiftAverage": {
+    "sha256": "104ecc322f86cdf975b44c604ae1026db09f665febb59b6aa8a2bbcb32297df6"
+  },
+  "NexusCert.FiniteEulerLower": {
+    "sha256": "f843ce0a352a2ac5dd1a192e4df2c7d9c81822a6c94633f4ea2789266dcb92a5"
+  },
+  "NexusCert.SelbergSquare": {
+    "sha256": "660e6086c827877f7e19432766bd76ebc04c221d99a3a9247e2be46ebd9e708b"
+  },
+  "NexusCert.FiniteSieveDenominator": {
+    "sha256": "19e40a35330c746e9849578a8dfd7435a9f69e91c9ae45a7a82db75de582ec0a"
+  },
+  "NexusCert.PairSieveDenominator": {
+    "sha256": "de6704293d0d824c58b9b6145b1231c2eb5061d975512558d7db869d8a439d59"
+  },
+  "NexusCert.BoundedLambda": {
+    "sha256": "58c3c94fa69485366346e4c7f9fdad429c5a6b8f6b99a967a56294fa0f82e1fe"
+  },
+  "NexusCert.IntervalResidues": {
+    "sha256": "7ae1fcb9d8f800e55a2be0e87ee90ef7c48c097c0c2d76b937aa417adf201dfc"
+  },
+  "NexusCert.SuffixSieveCells": {
+    "sha256": "644e83689c7993c962ebfb37acbb3a632e39abd2c3228c3d100f43cd6ff490f8"
+  },
+  "NexusCert.FiniteSieveUpper": {
+    "sha256": "a2c184c1c9bb3a3e182c165a1dd769de772bb4657627c45dfb29469a51d23b69"
+  },
+  "NexusCert.PairSieveCRT": {
+    "sha256": "680d2c2c163005dd889af472c4a5e74774e0906017b1d27246d8bc6e04ae322a"
+  },
+  "NexusCert.PairSieveFinite": {
+    "sha256": "947c3737b52f65fb3d5dbf75528c702331d81beb81d714d9d84479fd5c117153"
+  },
+  "NexusCert.PairSieveJoin": {
+    "sha256": "28661ef00ceefccb02a94311305f52b08f92675ed388cdb7179dffa026dd89f0"
+  },
+  "NexusCert.PairSieveScale": {
+    "sha256": "d969cea2a9cc8cc2f3b9d7e9ac8fdf0fae2158179b9da8b452ff0a54ca5f0cda"
+  },
+  "NexusCert.Final19": {
+    "sha256": "0ed79f1de86b06d57b07afa5850f016ccae2b250e3abd353fa6c16ffee9c0ef3"
+  },
+  "NexusCert.RawAPContract": {
+    "sha256": "f534d86029fdb5da692ef58d111c1f618f6fd0b78a552c85d2607c5038d76aa0"
+  },
+  "NexusCert.LargePowerfulWindow": {
+    "sha256": "ce4901c795a1f5f6d4a06cc492f5e56c459d1c3741b76328c0bf374dd91ba7fa"
+  },
+  "QuantitativeWindow": {
+    "sha256": "27f384951194d8c3c134aa373cc1aa53bf3e0a2cf05812bfb6dc42ca85ab3ec5"
+  },
+  "FiniteUnsmoothing": {
+    "sha256": "339f837376a70d0feca112a22b02a941f1d46551435e83d9091b068c6c2cdca7"
+  },
+  "NexusCert.PublishedConvention": {
+    "sha256": "72054d1b802c30290380775250dca8decf1473c4dd1249b37f9582b3b46a3b20"
+  },
+  "NexusCert.RawAPLifting": {
+    "sha256": "7543dddae9d08f08a47f814cc19ee679ae55d1719fd2189a0c00ad6ce36c4209"
+  },
+  "SmoothedWindow": {
+    "sha256": "67cfd0a6109ac256325da9dc2c688db7a60f283532502da78940220a04b94c30"
+  },
+  "CharacterAveraging": {
+    "sha256": "f8ec56462885ef19d04496f55c3e86276e3b9f0f3ededab1bbb14bb2adb0b8fc"
+  },
+  "ContourWindow": {
+    "sha256": "29c34f6fb6cb8a581027f8dabbf4917d9ec79d8899c3bee78af7d382943e7a50"
+  },
+  "K19ElevenTwelfthsClosure": {
+    "sha256": "fbb5dadd9ef39d70bf377321ff0266d0fa4dcb1545c9944096027d6c6005831f"
+  },
+  "K19PublicZeroFreeCandidate": {
+    "sha256": "6cb5d4918aa233b572b3be6e88aa14f75255a86d9f3efc7f2f627d9983f3c87b"
+  },
+  "CheckUniformExternal": {
+    "sha256": "7e635443335d1602ea60c7a188949a404b69a3c94d957adf4975875013ff4edd"
+  }
+}

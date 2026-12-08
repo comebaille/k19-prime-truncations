@@ -1,0 +1,454 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[unicode,hidelinks]{hyperref}
+\hypersetup{pdftitle={Variance des troncatures premières à base fixée},pdfsubject={Conjecture 1.9 de Kuperberg et Lalín}}
+\renewcommand{\abstractname}{Résumé}
+\renewcommand{\proofname}{Démonstration}
+\renewcommand{\refname}{Références}
+\newtheorem{theorem}{Théorème}
+\newtheorem{lemma}{Lemme}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Pp}{\mathbb P}
+\newcommand{\N}{\mathbb N}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\lcm}{\operatorname{lcm}}
+\allowdisplaybreaks[2]
+\title{Variance des troncatures premières à base fixée\\[0.35em]
+\large Démonstration de la conjecture~1.9 de Kuperberg et Lalín, version v1}
+\author{Côme Baille Barrelle}
+\date{8 décembre 2026}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+Pour chaque base entière fixée, la variance du nombre de troncatures
+premières est de l'ordre du carré du logarithme de la longueur. La preuve
+sépare les unités des non-unités, puis borne les covariances conditionnelles
+par deux méthodes : un crible supérieur pour les longueurs proches et une
+estimation relative de Thorner--Zaman pour les longueurs éloignées. Les
+petits modules se traitent en réunissant des classes de modules plus grands
+ayant le même radical. Aucune hypothèse de Riemann ni conjecture sur
+les paires de premiers n'est utilisée. L'annexe distingue cette preuve sur papier du
+certificat Lean, qui utilise une autre entrée analytique externe.
+\end{abstract}
+
+\section{Énoncé et convention de comptage}
+
+Soient $b\ge 2$ une base entière fixée et $\ell\ge 1$. On choisit $n$ en
+loi uniforme dans $\{0,1,\ldots,b^\ell-1\}$. Pour $i\ge 1$, posons
+\[
+ I_i=[b^{i-1},b^i),\qquad r_i(n)=n\bmod b^i,\qquad
+ E_i=\{r_i(n)\in I_i,\ r_i(n)\text{ premier}\}.
+\]
+Une troncature par la gauche est un suffixe qui ne commence pas par zéro;
+le nombre $n$ lui-même est compris. Ainsi le nombre $T_\ell(n)$ de
+troncatures premières dans la définition~1.1 de~\cite{KL} est
+\[
+ T_\ell(n)=\sum_{i=1}^{\ell}\ind_{E_i}(n).
+\]
+En effet, le dernier bloc de $i$ chiffres est représenté par $r_i(n)$;
+son chiffre de tête est non nul exactement lorsque $r_i(n)\ge b^{i-1}$.
+À l'inverse, chaque premier $p\le n$ satisfaisant la congruence du
+\S2 de~\cite{KL}, $p\equiv n\pmod{b^{\lfloor\log_b p\rfloor+1}}$,
+est le reste $r_i(n)$ pour \emph{l'unique} indice $i$ avec $p\in I_i$.
+Les zéros initiaux ne font donc pas compter plusieurs fois le même premier.
+En particulier $T_\ell(0)=0$. La population est celle des formules~(2) et~(4)
+de~\cite{KL}, et non celle des seuls nombres ayant exactement $\ell$ chiffres.
+
+\begin{theorem}[Conjecture~1.9 de~\cite{KL}]
+Pour chaque base entière fixée $b\ge 2$, on a, lorsque $\ell\to\infty$,
+\begin{equation}\label{eq:theorem}
+ \Var(T_\ell)=
+ \frac{(1-b^{-1})^2}{(\log b)^2}
+ \left(\frac b{\varphi(b)}-1\right)(\log\ell)^2
+ +O_b(\log\ell).
+\end{equation}
+Ici $\varphi$ est l'indicatrice d'Euler, $\log$ est le logarithme naturel, et
+la variance de population est la moyenne des carrés des écarts à la
+moyenne, avec normalisation $1/b^\ell$. Plus précisément, pour chaque $b$,
+il existe $C_b\ge0$ et $\ell_b\ge 2$ tels que l'écart au terme principal en
+valeur absolue soit au plus $C_b\log\ell$ pour tout $\ell\ge\ell_b$.
+\end{theorem}
+
+\section{Lois des résidus et décomposition préliminaire}
+
+Écrivons $U=\{\gcd(n,b)=1\}$ et $\alpha=\varphi(b)/b$. Comme chaque
+classe modulo $b$ se rencontre exactement $b^{\ell-1}$ fois, on a
+$\Pp(U)=\alpha\in(0,1)$. Les modules $b^i$ ont le même support premier
+que $b$, et $\varphi(b^i)=\alpha b^i$ pour $i\ge1$. De plus
+$\gcd(r_i(n),b)=\gcd(n,b)$, puisque $b\mid(n-r_i(n))$.
+Conditionnellement à $U$, $r_i$ est donc uniforme sur les $\varphi(b^i)$
+classes réduites modulo $b^i$, pour $i\le\ell$. Si $1\le i<j\le\ell$
+et si $r_i=a$ est fixé dans une classe réduite, les $b^{j-i}$ relèvements
+de $a$ modulo $b^j$ sont équiprobables et sont tous réduits. Ces lois ne
+dépendent pas de $\ell$ tant que les indices sont au plus $\ell$.
+
+Sur $U^c$, posons $g=\gcd(n,b)>1$. Le nombre $g$ divise tout $r_i(n)$.
+Si $r_i(n)$ est premier, il doit être égal à $g$. Comme les intervalles
+$I_i$ sont disjoints, il ne peut y avoir qu'un événement $E_i$ de ce type.
+En particulier
+\begin{equation}\label{eq:nonunits}
+ 0\le T_\ell\le1\quad\text{sur }U^c.
+\end{equation}
+
+\section{Une estimation relative, valable pour tous les modules utiles}
+
+\begin{lemma}[Fenêtre éloignée]\label{lem:window}
+Il existe $J_b\ge20$ et $A_b\ge0$ tels que, si $i\ge1$,
+$j\ge\max(J_b,20i)$ et $a$ est une classe réduite modulo $b^i$, alors
+\begin{equation}\label{eq:weightbound}
+ \left|\sum_{\substack{p\in I_j\\p\equiv a\, (\mathrm{mod}\,b^i)}}\log p
+       -\frac{b^j-b^{j-1}}{\varphi(b^i)}\right|
+ \le \frac{A_b}{j}\,\frac{b^j-b^{j-1}}{\varphi(b^i)}.
+\end{equation}
+Dans les mêmes conditions, uniformément en $i,j,a$,
+\begin{equation}\label{eq:unweighted}
+ N_{i,j}(a):=\#\{p\in I_j:p\equiv a\pmod{b^i}\}
+ =\frac{b^j-b^{j-1}}{\varphi(b^i)\,j\log b}\bigl(1+O_b(j^{-1})\bigr).
+\end{equation}
+Dans les deux formules, la lettre $p$ parcourt les nombres premiers.
+\end{lemma}
+
+\begin{proof}
+\emph{Grands modules.}
+Nous utilisons l'équation~(3.2) de Thorner--Zaman~\cite[p.~7 de la v2]{TZ},
+et non le corollaire~3.2. Fixons $d=\rad(b)$ et $\varepsilon=1/12$.
+Il existe un seuil $B_d$ tel que, lorsque $q>B_d$ a pour radical $d$,
+le zéro exceptionnel considéré dans leur corollaire~3.1 est absent.
+Dans cette zone, pour $(a,q)=1$, $3\le H<x$ et
+$H/\varphi(q)\ge x^{7/12+\varepsilon}$, (3.2) donne, en posant
+$u=\log(qx/H)$ et $t=\log x$,
+\[
+ \sum_{\substack{x-H<p\le x\\p\equiv a\;(\mathrm{mod}\,q)}}\log p
+ =\frac H{\varphi(q)}
+ \left(1+O_{d,\varepsilon}\left(
+ \exp\left[-\frac{c_d t}{u^{3/4}(\log^+ u)^{3/4}
+                      +t^{3/7}(\log t)^{3/7}}\right]\right)\right),
+ \qquad c_d>0,
+\]
+avec $\log^+ u=\max(0,\log u)$. Le seuil de module et les constantes
+sont choisis avant $q,x,H,a$.
+
+Prenons $q=b^i$, $x=b^j$ et $H=(1-b^{-1})x$. Si $j\ge20i$,
+alors $q\le x^{1/20}$, $x/2\le H<x$ et
+$H/\varphi(q)\ge x^{19/20}/2\ge x^{2/3}$ pour $x$ suffisamment grand.
+La condition $H\ge3$ est alors satisfaite. Les deux extrémités
+$x-H=b^{j-1}$ et $x=b^j$ sont composées pour $j\ge20$; le comptage des
+premiers sur $(x-H,x]$ est donc exactement celui sur $I_j$.
+Enfin $0<u\le\log(2q)=O(t)$. Pour $t$ assez grand, $\log t\ll t^{1/6}$;
+le dénominateur est donc $O(t^{7/8})$. L'erreur relative est bornée par
+$O_b(\exp(-c'_b t^{1/8}))$, puis par $O_b(1/t)=O_b(1/j)$ : il suffit
+d'utiliser $e^v\ge v^8/8!$ pour $v=c'_b t^{1/8}$. Cela démontre
+\eqref{eq:weightbound} pour $q>B_d$, de façon uniforme dans les classes.
+
+\emph{Relèvement des modules bornés.}
+Choisissons un entier $K\ge1$ avec $b^K>B_d$, puis augmentons $J_b$ pour
+avoir $J_b\ge20K$ et satisfaire les seuils en $x$ obtenus ci-dessus.
+Dans une application du lemme, posons $i'=\max(i,K)$. On a $j\ge20i'$
+et $b^{i'}>B_d$. La classe $a$ modulo $b^i$ est la réunion disjointe de
+ses $b^{i'-i}$ classes de relèvement modulo $b^{i'}$. Elles sont toutes
+réduites, puisque $b^i$ et $b^{i'}$ ont le même radical. Ainsi on somme
+\eqref{eq:weightbound} au niveau $i'$ sur \emph{tous} ces relèvements,
+sans changer la fenêtre $I_j$. Les termes principaux s'ajoutent à
+$H/\varphi(b^i)$, car $\varphi(b^{i'})=b^{i'-i}\varphi(b^i)$; par
+inégalité triangulaire, le facteur d'erreur relatif $A_b/j$ est inchangé.
+Cela couvre aussi la classe de niveau $i=1$.
+
+\emph{Retrait des poids.}
+Pour tout premier $p\in I_j$, on a $(j-1)\log b\le \log p<j\log b$.
+Si $W$ est la somme pondérée de \eqref{eq:weightbound}, alors
+\[
+ \frac{W}{j\log b}\le N_{i,j}(a)\le\frac{W}{(j-1)\log b}.
+\]
+On peut augmenter $J_b$ pour que $j\ge2 A_b+2$; les deux bornes, après
+insertion de \eqref{eq:weightbound}, ont le même terme principal,
+avec erreur relative $O_b(1/j)$. Ainsi on obtient \eqref{eq:unweighted}.
+Cette étape concerne des premiers déjà et n'effectue aucune approximation
+par les puissances de nombres premiers.
+\end{proof}
+
+\section{Premier moment et covariances des longueurs éloignées}
+
+Posons $H_i=\Pp(E_i\mid U)$ et
+\[
+ c_b=\frac{1-b^{-1}}{\alpha\log b}.
+\]
+Pour $j\ge J_b$, sommons \eqref{eq:unweighted} avec $i=1$ sur les
+$\varphi(b)$ classes réduites modulo $b$. Cela compte tous les premiers
+de $I_j$ qui peuvent être des résidus sur $U$. En divisant par
+$\varphi(b^j)=\alpha b^j$, on obtient
+\begin{equation}\label{eq:mean}
+ H_j=\frac{c_b}{j}+O_b(j^{-2}),\qquad
+ \E(T_\ell\mid U)=c_b\log\ell+O_b(1).
+\end{equation}
+L'estimation de $H_j$ vaut pour tout $j\ge1$ après augmentation de la
+constante en fonction de $b$ : le nombre d'indices sous le seuil
+est fini et $0\le H_j\le1$. En particulier $H_j\ll_b 1/j$.
+
+Si $j\ge\max(J_b,20i)$, par la loi uniforme des relèvements et
+\eqref{eq:unweighted}, on a, pour tout résidu réduit $a$ de niveau $i$,
+\[
+ \Pp(E_j\mid r_i=a,U)=\frac{N_{i,j}(a)}{b^{j-i}}
+ =\frac{c_b}{j}+O_b(j^{-2}).
+\]
+On a utilisé $b^{j-i}\varphi(b^i)=\varphi(b^j)$. D'après \eqref{eq:mean},
+ceci diffère de $H_j$ d'au plus $O_b(j^{-2})$. En moyennant sur les
+résidus qui satisfont $E_i$, et \emph{sans diviser par} $H_i$ ou $H_j$,
+on en déduit
+\begin{equation}\label{eq:far-cov}
+ \bigl|\Cov(\ind_{E_i},\ind_{E_j}\mid U)\bigr|
+ =\bigl|\Pp(E_i\cap E_j\mid U)-H_iH_j\bigr|
+ \ll_b H_i j^{-2} \ll_b \frac1{ij^2}.
+\end{equation}
+La somme de ces bornes est finie :
+$\sum_{i\ge1}i^{-1}\sum_{j\ge20i}j^{-2}\ll\sum_{i\ge1}i^{-2}$.
+Les paires éloignées avec $j<J_b$ sont en nombre fini en fonction de $b$.
+
+\section{Un crible uniforme pour les paires proches}
+
+\begin{lemma}[Deux premiers à écart fixé]\label{lem:sieve}
+Pour tout réel $X\ge2$ et tout entier $h\ge1$,
+\begin{equation}\label{eq:pairs}
+ \#\{1\le r\le X:r\text{ et }r+h\text{ sont premiers}\}
+ \ll \frac{X}{\log^2(2X)}\,\frac h{\varphi(h)},
+\end{equation}
+avec une constante absolue, sans restriction sur la taille de $h$.
+\end{lemma}
+
+\begin{proof}
+Prenons d'abord $X$ assez grand, $D=X^{1/10}$ et $z=D^{1/64}$.
+Posons $P=\prod_{3\le p\le z}p$, produit sur les premiers impairs, et
+$\mathcal D=\{d:d\mid P,\ d\le D\}$. Le crible ignore volontairement
+le premier $2$. Au plus $z$ valeurs de $r$ vérifient $r\le z$ ou $r+h\le z$.
+Pour tout autre couple de premiers, $r(r+h)$ ne possède aucun facteur
+premier de $P$.
+
+Pour $p\mid P$ posons $\nu(p)=1$ si $p\mid h$, et $\nu(p)=2$ sinon;
+les classes interdites sont $0$ et $-h$ modulo $p$. Sur les diviseurs
+de $P$ prolongeons par multiplicativité $\nu(d)$ et $g(d)=\nu(d)/d$.
+Le théorème des restes chinois, puis le comptage dans une classe, donnent
+\begin{equation}\label{eq:crt}
+ \#\{1\le r\le X:d\mid r(r+h)\}=X g(d)+O(\nu(d))
+ \qquad(d\mid P).
+\end{equation}
+La constante peut être prise égale à $1$, même pour $d>X$, puisque
+une classe contribue $X/d$ à une erreur d'au plus $1$ près.
+
+\emph{Poids du crible.} Pour une famille de réels $\lambda_d$ supportée
+sur $\mathcal D$ et telle que $\lambda_1=1$, le carré de Selberg
+$\bigl(\sum_{d\mid r(r+h)}\lambda_d\bigr)^2$ majore l'indicatrice des
+survivants : il vaut $1$ pour un survivant et est non négatif sinon.
+En le développant et en utilisant \eqref{eq:crt}, son terme principal,
+divisé par $X$, est $\sum_{d,e}\lambda_d\lambda_e g(\lcm(d,e))$.
+Introduisons
+\[
+ w(d)=\prod_{p\mid d}\frac{g(p)}{1-g(p)},\qquad
+ G=\sum_{d\in\mathcal D}w(d),\qquad
+ y_c=\sum_{\substack{d\in\mathcal D\\c\mid d}}\lambda_d g(d)
+ \quad(c\in\mathcal D).
+\]
+Les produits vides valent $1$. Comme $g(p)<1$ sur ces premiers, les
+poids $w$ sont positifs. Pour $d,e\mid P$,
+\[
+ g(\lcm(d,e))=g(d)g(e)\sum_{c\mid\gcd(d,e)}\frac1{w(c)}.
+\]
+En effet, pour chaque facteur premier commun, la somme apporte
+$1+1/w(p)=1/g(p)$. Le terme principal divisé par $X$ devient donc
+$\sum_{c\in\mathcal D}y_c^2/w(c)$. Choisissons
+$y_c=\mu(c)w(c)/G$, où $\mu$ est la fonction de Möbius. Par inversion sur
+les multiples, valable car $\mathcal D$ est fermé par passage aux diviseurs,
+\[
+ \lambda_d g(d)=\sum_{\substack{e\in\mathcal D\\d\mid e}}
+    \mu(e/d)y_e
+ =\frac{\mu(d) w(d)}G
+   \sum_{\substack{a\mid P,\ a\le D/d\\(a,d)=1}} w(a).
+\]
+On en déduit $\lambda_1=1$ et $\sum_c y_c^2/w(c)=1/G$. De plus
+$w(d)/g(d)=\prod_{p\mid d}(1+w(p))=\sum_{c\mid d}w(c)$.
+Dans le produit de cette dernière somme avec la somme portant sur $a$,
+les entiers $ca$ sont distincts et appartiennent à $\mathcal D$ :
+$\gcd(ca,d)=c$ les décompose d'une seule manière, et $ca\le d(D/d)=D$.
+Par multiplicativité, la somme pondérée correspondante est au plus $G$.
+Ainsi $|\lambda_d|\le1$ pour tous $d\in\mathcal D$. L'erreur en
+\eqref{eq:crt} sommée sur les couples $d,e$ est donc $O(D^4)$ :
+il y a au plus $D^2$ couples et $\nu(\lcm(d,e))\le\lcm(d,e)\le D^2$.
+Le nombre recherché est au plus
+\begin{equation}\label{eq:sieve-raw}
+ X/G+O(D^4+z).
+\end{equation}
+
+\emph{Masse sous le seuil.} La masse totale $\sum_{d\mid P}w(d)$ vaut
+$W=\prod_{p\mid P}(1-g(p))^{-1}$. Sous la loi de probabilité
+$w(d)/W$, chaque $p\mid P$ apparaît avec probabilité $g(p)$.
+D'où $\E\log d\le2\sum_{p\le z}(\log p)/p$.
+Posons $M=\lfloor z\rfloor\ge2$. Dans $M!$, chaque premier $p\le M$
+apparaît avec multiplicité au moins $\lfloor M/p\rfloor\ge M/(2p)$.
+Comme $\log(M!)\le M\log M$, on obtient sans théorème de distribution
+que $\sum_{p\le z}(\log p)/p\le2\log z$. Par notre choix de $z$,
+$\E\log d\le4\log z=(\log D)/16$. L'inégalité de Markov donne donc
+$G\ge W/2$ (et même $G\ge15W/16$).
+
+\emph{Produit local.} Lorsque $p\mid h$ et $p\mid P$, le rapport du
+facteur de $W$ au facteur de référence $(1-2/p)^{-1}$ est
+\[
+ \frac{p-2}{p-1}=\left(1-\frac1p\right)
+                   \left(1-\frac1{(p-1)^2}\right).
+\]
+Le produit des premiers facteurs sur ce sous-ensemble de premiers est
+au moins $\varphi(h)/h$, et celui des seconds est au moins $1/2$ : le
+produit sur tous les entiers $r\ge2$ de $1-r^{-2}$ vaut $1/2$ par
+télescopage. Le produit de référence majore
+$\prod_{3\le p\le z}(1-1/p)^{-2}$, puisque
+$1-2/p\le(1-1/p)^2$. Or le produit inverse sur tous les $p\le z$
+contient, dans son développement en série positive, tous les termes
+$1/n$ pour $1\le n\le z$. Pour $z\ge3$, en retirant le facteur premier $2$,
+on a donc $\prod_{3\le p\le z}(1-1/p)^{-1}\ge\tfrac12\log z$.
+Ainsi $G\ge (\log z)^2\varphi(h)/(16h)$.
+
+Enfin $\log z=(\log X)/640$ et $D^4+z=o(X/\log^2(2X))$. Ceci donne
+\eqref{eq:pairs} par \eqref{eq:sieve-raw}, uniformément en $h$.
+La plage bornée de $X\ge2$ s'absorbe par un agrandissement de la
+constante absolue, en utilisant le majorant trivial $X$ et
+$h/\varphi(h)\ge1$.
+\end{proof}
+
+\section{Covariances proches et variance totale}
+
+Si $i<j<20i$, sur $E_i\cap E_j$ on a deux nombres premiers
+$r=r_i\in I_i$ et $s=r_j\in I_j$ avec $s=r+h$,
+$h=kb^i$ et $1\le k<b^{j-i}$. La borne inférieure sur $k$ vient de
+$s\ge b^{j-1}\ge b^i>r$ : le décalage nul ne peut pas correspondre
+à deux vraies longueurs. Chaque valeur possible de $s$ détermine
+son résidu $r=s\bmod b^i$ et son décalage. Conditionnellement à $U$,
+les $\varphi(b^j)$ valeurs réduites du résidu $s$ sont équiprobables.
+
+Pour $K'\ge1$, la moyenne du facteur du crible au fil des décalages est
+bornée indépendamment du niveau $i$ :
+\begin{align*}
+ \sum_{k\le K'}\frac{b^ik}{\varphi(b^ik)}
+ &\le \frac b{\varphi(b)}\sum_{k\le K'}\frac{k}{\varphi(k)}\\
+ &=\frac b{\varphi(b)}\sum_{d\le K'}\frac{\mu^2(d)}{\varphi(d)}
+      \left\lfloor\frac{K'}d\right\rfloor\\
+ &\le \frac b{\varphi(b)}\,K'
+    \prod_p\left(1+\frac{1}{p(p-1)}\right)
+ \le e\frac b{\varphi(b)}\,K'.
+\end{align*}
+La première inégalité résulte de la formule d'Euler pour $k/\varphi(k)$
+(les facteurs communs apparaissent deux fois à droite), et l'identité
+centrale de $k/\varphi(k)=\sum_{d\mid k}\mu^2(d)/\varphi(d)$.
+Le dernier produit est au plus $e$, puisque
+$\sum_{n\ge2}1/(n(n-1))=1$.
+
+Appliquons le lemme~\ref{lem:sieve} à $X=b^i$, puis sommons sur
+$k<b^{j-i}$. La normalisation par $\varphi(b^j)=\alpha b^j$ donne
+\[
+ \Pp(E_i\cap E_j\mid U)
+ \ll_b \frac{b^i\,b^{j-i}}{\varphi(b^j)\log^2(2b^i)}
+ \ll_b i^{-2}.
+\]
+De même $H_iH_j\ll_b i^{-2}$ par \eqref{eq:mean}. Pour chaque $i$,
+il y a moins de $20i$ indices $j$ dans la zone proche. Elle contribue
+ainsi $O_b(\log(2\ell))$ à la somme des valeurs absolues des covariances.
+Avec \eqref{eq:far-cov} et la borne diagonale
+$\Var(\ind_{E_i}\mid U)\le H_i$, on en conclut
+\begin{equation}\label{eq:unitvar}
+ \Var(T_\ell\mid U)=O_b(\log(2\ell)).
+\end{equation}
+
+La loi de variance totale appliquée à $U$ s'écrit
+\begin{align*}
+ \Var(T_\ell)={}&\alpha\Var(T_\ell\mid U)
+ +(1-\alpha)\Var(T_\ell\mid U^c)\\
+ &+\alpha(1-\alpha)
+      \bigl(\E(T_\ell\mid U)-\E(T_\ell\mid U^c)\bigr)^2.
+\end{align*}
+D'après \eqref{eq:nonunits} et \eqref{eq:unitvar}, les deux premiers
+termes sont $O_b(\log(2\ell))$ et la moyenne sur $U^c$ reste bornée.
+Par \eqref{eq:mean}, le dernier terme vaut
+$\alpha(1-\alpha)c_b^2(\log\ell)^2+O_b(\log\ell)$.
+Enfin
+\[
+ \alpha(1-\alpha)c_b^2
+ =\frac{(1-b^{-1})^2}{(\log b)^2}\frac{1-\alpha}{\alpha}
+ =\frac{(1-b^{-1})^2}{(\log b)^2}
+   \left(\frac b{\varphi(b)}-1\right),
+\]
+ce qui démontre \eqref{eq:theorem}. Le terme principal provient de la
+différence des moyennes entre unités et non-unités, et non d'une
+asymptotique pour les paires de nombres premiers.\qed
+
+\appendix
+\section{Trajet de la preuve Lean et provenance}
+
+Le corps du manuscrit est une preuve sur papier indépendante de l'entrée
+$11/12$ : il utilise le résultat publié de Thorner--Zaman et les
+arguments détaillés ci-dessus.
+
+La formalisation complète, au pin moderne, suit une autre voie pour
+\eqref{eq:weightbound}. Elle importe l'énoncé uniforme de non-annulation
+$\Re(s)>11/12$ pour les fonctions $L$ de Dirichlet, en exceptant
+$(\chi,s)=(1,1)$. Ce théorème est celui du projet public \cite{Quasi},
+et est attribué à ses auteurs. Il n'énonce ni RH ni GRH. À partir de lui, le
+trajet Lean régularise le pôle principal, obtient une borne logarithmique
+pour la dérivée logarithmique à l'aide de Borel--Carathéodory, et décale
+l'intégrale de Perron lissée jusqu'à $\Re(s)=15/16$. Le résultat pondéré
+par caractère est de la forme
+\[
+ \sum_{n\le x}\Lambda(n)\chi(n)(x-n)
+ =\ind_{\chi=1}\,\frac{x^2}{2}
+   +O\bigl(x^{31/16}(1+\log q)\bigr),\qquad x\ge1,\quad q\ge1,
+\]
+avec constante absolue. La moyenne sur les caractères, les différences
+finies de pas comparable à $x/j^2$, puis le retrait des puissances
+premières fournissent la fenêtre non lissée. La marge en exposant est
+visible : $q\le x^{1/20}$ donne $x^{15/16}q/x\le x^{-1/80}$, qui
+absorbe les pertes logarithmiques des différences et des poids. La
+réduction combinatoire aboutit à la convention exacte du préprint.
+
+La déclaration finale compilée est
+\begin{center}
+\small\ttfamily
+NexusFormalisation.Jalon6.\allowbreak published\_conjecture19\_from\_external\_zero\_free.
+\end{center}
+Elle ne laisse aucune prémisse analytique à démontrer. Les seuls axiomes
+transitifs imprimés sont \texttt{propext}, \texttt{Classical.choice} et
+\texttt{Quot.sound}.
+
+Les versions épinglées sont Lean~4.34.1 et Mathlib au commit
+\texttt{d13f23b723b8}. Le commit Lean est \texttt{5045d0056413}.
+Le module public
+\texttt{ElevenTwelfths.Unconditional} et le consommateur final ont été
+compilés et ont fait l'objet d'un rejeu du noyau en mode ordinaire. Ce
+contrôle ne constitue pas une relecture scientifique externe.
+
+\section*{Utilisation de l’intelligence artificielle}
+Des outils d’intelligence artificielle générative ont contribué à
+l’élaboration de la preuve, à la rédaction du manuscrit et à la
+formalisation Lean. La version finale de la formalisation a été vérifiée
+par le noyau Lean. Le manuscrit n’a pas fait l’objet d’une relecture
+externe.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{KL} Vivian Kuperberg et Matilde Lalín,
+\emph{Distributions of left prime truncations},
+\href{https://arxiv.org/html/2603.08451v1}{arXiv:2603.08451v1}, 9 mars 2026.
+Définition 1.1, formules (2) et (4), conjecture 1.9 et \S2.
+\bibitem{TZ} Jesse Thorner et Asif Zaman,
+\emph{Refinements to the prime number theorem for arithmetic progressions},
+\emph{Mathematische Zeitschrift} \textbf{306} (2024), article 54.
+\href{https://doi.org/10.1007/s00209-023-03414-3}{DOI de publication};
+\href{https://arxiv.org/pdf/2108.10878v2#page=7}{arXiv:2108.10878v2, \S3.1, (3.2), p.~7}.
+\bibitem{Quasi} Dépôt public \emph{quasi-rh}, sous le compte AlexKontorovich,
+\href{https://github.com/AlexKontorovich/quasi-rh/tree/37b0c53d8851dc82c964116c4ea87885274ac7c0}{commit \texttt{37b0c53d8851}},
+\href{https://github.com/AlexKontorovich/quasi-rh/blob/37b0c53d8851dc82c964116c4ea87885274ac7c0/ElevenTwelfths/Unconditional.lean#L112-L122}{\texttt{ElevenTwelfths/Unconditional.lean}, lignes 112--122}.
+La déclaration importée est
+\texttt{dirichletL\_ne\_zero\_of\_re\_gt\_elevenTwelfths}; le dépôt en
+indique le montage et les briques reprises de la formalisation OpenAI.
+\end{thebibliography}
+
+\end{document}

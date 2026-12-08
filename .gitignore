@@ -1,0 +1,8 @@
+/build/
+/dependencies/
+/lean-local/
+*.olean
+*.olean.private
+*.olean.server
+*.ilean
+*.ir

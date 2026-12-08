@@ -1,0 +1,6 @@
+cff-version: 1.2.0
+message: "If you refer to this repository, please cite this record and the upstream works listed in the manuscript."
+title: "Conjecture 1.9 on left prime truncations: manuscript and Lean formalization"
+authors:
+  - given-names: "Côme"
+    family-names: "Baille Barrelle"
